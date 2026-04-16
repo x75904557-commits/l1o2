@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>1o2 ULTIMATE HUB - FREE VERSION</title>
+    <style>
+        @keyframes rgb-shadow {
+            0% { box-shadow: 0 0 15px #ff0000; }
+            50% { box-shadow: 0 0 15px #00ff00; }
+            100% { box-shadow: 0 0 15px #0000ff; }
+        }
+        body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; padding: 20px; }
+        h1 { color: #0f0; text-shadow: 0 0 10px #0f0; font-size: 2.5rem; }
+        .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: auto; }
+        .card { background: #0a0a0a; border: 1px solid #333; padding: 20px; border-radius: 15px; transition: 0.3s; animation: rgb-shadow 5s infinite; }
+        textarea { width: 100%; height: 80px; background: #111; color: #0f0; border: 1px solid #444; border-radius: 5px; margin-top: 10px; padding: 10px; }
+        .btn-green { background: #00ff00; color: #000; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; box-shadow: 0 0 15px #00ff00; }
+        .btn-green:hover { background: #fff; box-shadow: 0 0 20px #fff; }
+        .result { background: #111; padding: 10px; margin-top: 10px; border-radius: 5px; color: gold; font-family: monospace; word-break: break-all; }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 1o2 HUB: النسخة المجانية الكاملة</h1>
+    <p>كل الأدوات شغالة وجاهزة للتنفيذ فوراً</p>
+
+    <div class="container">
+        <div class="card">
+            <h3>🌐 رادار الـ IP المباشر</h3>
+            <p>اضغط لسحب بيانات اتصالك الحالية</p>
+            <div id="ip-result" class="result">في انتظار بدء الفحص...</div>
+            <button class="btn-green" onclick="getIP()">اضغط هنا لفحص الـ IP الخاص بك</button>
+        </div>
+
+        <div class="card">
+            <h3>🔐 مشفر النصوص (Base64)</h3>
+            <textarea id="text-input" placeholder="اكتب النص هنا لتشفيره..."></textarea>
+            <div id="crypto-result" class="result">النتيجة ستظهر هنا</div>
+            <button class="btn-green" onclick="encryptText()">اضغط هنا لتشفير البيانات</button>
+        </div>
+
+        <div class="card">
+            <h3>🔑 مولد الحماية (Passwords)</h3>
+            <p>توليد كلمة سر مستحيلة الاختراق</p>
+            <div id="pass-result" class="result">****</div>
+            <button class="btn-green" onclick="genPass()">اضغط هنا لتوليد كلمة سر</button>
+        </div>
+    </div>
+
+    <script>
+        // وظيفة سحب الـ IP
+        function getIP() {
+            document.getElementById('ip-result').innerText = "جاري الفحص...";
+            fetch('https://api.ipify.org?format=json')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('ip-result').innerText = "عنوانك هو: " + data.ip;
+            }).catch(err => {
+                document.getElementById('ip-result').innerText = "فشل الاتصال";
+            });
+        }
+
+        // وظيفة التشفير
+        function encryptText() {
+            let text = document.getElementById('text-input').value;
+            if(text) {
+                let encoded = btoa(unescape(encodeURIComponent(text)));
+                document.getElementById('crypto-result').innerText = encoded;
+            } else {
+                alert("اكتب حاجة الأول يا زميلي!");
+            }
+        }
+
+        // وظيفة توليد الباسورد
+        function genPass() {
+            let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+            let pass = "";
+            for (let i = 0; i < 16; i++) {
+                pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('pass-result').innerText = pass;
+        }
+    </script>
+</body>
+</html>
